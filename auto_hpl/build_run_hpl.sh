@@ -233,6 +233,8 @@ size_platform()
 	# PPTT.  ThunderX2 has a L3 but no id field.  Who needs consistency?
 	if [[ -f /sys/devices/system/cpu/cpu0/cache/index3/id ]]; then
 		numl3s=$(cat /sys/devices/system/cpu/cpu*/cache/index3/id | sort -n | uniq | wc -l)
+	elif [[ -f /sys/devices/system/cpu/cpu0/cache/index3/shared_cpu_list ]]; then
+		numl3s=$(cat /sys/devices/system/cpu/cpu*/cache/index3/shared_cpu_list | sort | uniq | wc -l)
 	else
 		numl3s=${nodes}
 	fi
